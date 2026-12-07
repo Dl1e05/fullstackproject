@@ -9,7 +9,7 @@ def test_topics(client):
 
 def test_courses_filters(client):
     all_courses = client.get("/courses").json()
-    assert len(all_courses) == 11
+    assert len(all_courses) == 22
     free = client.get("/courses", params={"price": "free"}).json()
     paid = client.get("/courses", params={"price": "paid"}).json()
     assert len(free) + len(paid) == len(all_courses)
